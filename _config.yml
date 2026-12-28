@@ -11,7 +11,7 @@ collections:
     output: true
 
 baseurl: "/website"
-url: "https://peoples-university.github.io"
+url: "https://the-peoples-university-project.github.io"
 timezone: America/Vancouver
 # Legacy event pages use their upcoming event date as Jekyll's date.
 future: true
