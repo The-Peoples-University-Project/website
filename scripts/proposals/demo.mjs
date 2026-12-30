@@ -30,7 +30,7 @@ const settings = {
 
 // Use curl so the demo also works on hosts where Node fetch cannot use the
 // system network proxy. Pass credentials over stdin, never command arguments.
-async function demoFetch(url, options) {
+async function demoFetch(url, options, action) {
   if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify' &&
       options.body.get('response') !== 'XXXX.DUMMY.TOKEN.XXXX') {
     return Response.json({ success: false });
@@ -67,7 +67,7 @@ async function demoFetch(url, options) {
     // Adapt only that successful test response in this loopback-only demo.
     if (verified.success && verified.hostname === 'example.com') {
       verified.hostname = '127.0.0.1';
-      verified.action = 'proposal';
+      verified.action = action;
     }
     return Response.json(verified);
   }
@@ -114,7 +114,10 @@ const server = createServer(async (req, res) => {
       headers: req.headers,
       body: ['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? undefined : Buffer.concat(chunks),
     });
-    const result = await handleProposal(request, settings, demoFetch, recipient);
+    let action = 'proposal';
+    try { action = JSON.parse(Buffer.concat(chunks).toString()).form || action; } catch {}
+    const fetcher = (target, options) => demoFetch(target, options, action);
+    const result = await handleProposal(request, settings, fetcher, recipient);
     res.writeHead(result.status, Object.fromEntries(result.headers));
     res.end(Buffer.from(await result.arrayBuffer()));
   } catch (error) {
@@ -166,7 +169,7 @@ jekyll.on('exit', (code) => {
   if (code !== 0) { stop(); process.exitCode = code || 1; return; }
   server.listen(4001, '127.0.0.1', () => {
     console.log(`Demo recipients: ${recipient}`);
-    console.log(`Open ${origin}/website/proposals/`);
+    console.log(`Open ${origin}/website/proposals/ or ${origin}/website/cinema-and-struggle/join/`);
   });
 });
 jekyll.on('error', (error) => { console.error(error.message); stop(); process.exitCode = 1; });

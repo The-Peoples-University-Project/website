@@ -7,14 +7,14 @@
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {% for item in site.data.navigation %}
-        <a href="{{ item.url | relative_url }}" class="nav-link"{% if page.collection == item.section or page.collection_key == item.section or page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        <a href="{{ item.url | relative_url }}" class="nav-link"{% if page.collection == item.section or page.collection_key == item.section or page.nav_section == item.section or page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
     <details class="mobile-menu">
       <summary>Menu <span aria-hidden="true">☰</span></summary>
       <nav aria-label="Mobile navigation">
         {% for item in site.data.navigation %}
-          <a href="{{ item.url | relative_url }}"{% if page.collection == item.section or page.collection_key == item.section or page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          <a href="{{ item.url | relative_url }}"{% if page.collection == item.section or page.collection_key == item.section or page.nav_section == item.section or page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
         {% endfor %}
       </nav>
     </details>

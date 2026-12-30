@@ -398,6 +398,14 @@ img { display: block; max-width: 100%; height: auto; }
 .cinema-goals h3 { font-size: 18px; color: var(--cinema-red); margin-bottom: 8px; }
 .cinema-goals p { font-size: 14px; margin: 0; }
 .cinema-membership { max-width: 850px; }
+.cinema-join > header { max-width: 760px; margin-bottom: 24px; }
+.cinema-join h1 { font: 600 clamp(40px, 6vw, 64px)/1.08 'Oswald', Impact, sans-serif; color: var(--cinema-paper); margin: 8px 0 16px; }
+.cinema-join .proposal-form { background: transparent; border-color: #6b4446; }
+.cinema-join .proposal-options legend { padding: 0; }
+.cinema-join .proposal-note { color: var(--cinema-paper); }
+.cinema-join .proposal-field input:focus-visible, .cinema-join .proposal-field textarea:focus-visible { outline-color: var(--cinema-red); }
+.cinema-join .button { background: #a52f2f; color: #fff7df; border-color: var(--cinema-red); }
+.cinema-join .button:hover { background: #6f272b; color: #fff7df; }
 .cinema-screenings .content-card { background: transparent; border-color: #6b4446; }
 .cinema-screenings .card-title a, .cinema-screenings .card-summary, .cinema-screenings .card-meta { color: var(--cinema-paper); }
 .cinema-screenings .card-title a:hover { background: #ffffff18; }

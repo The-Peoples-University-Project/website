@@ -7,6 +7,7 @@
   <ul>{% for suggestion in site.data.cinema.suggestions %}<li>{{ suggestion | escape }}</li>{% endfor %}</ul>
 </details>
 <div class="cinema-actions">
-  <a href="mailto:{{ site.data.cinema.email }}?subject=Cinema%20%26%20Struggle%20committee">Email to get involved ↗</a>
-  <a href="{{ site.data.cinema.source_url }}">Membership document ↗</a>
+  <a href="{{ '/cinema-and-struggle/join/' | relative_url }}">Join the committee</a>
+  <a href="mailto:{{ site.data.cinema.email }}?subject=Cinema%20%26%20Struggle%20committee">Email us ↗</a>
+  <a href="{{ site.data.cinema.source_url }}">Membership points ↗</a>
 </div>

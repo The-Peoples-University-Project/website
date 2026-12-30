@@ -1,17 +1,17 @@
 ---
 layout: base
-title: Propose a topic
+title: Proposals
 permalink: /proposals/
 summary: Tell the People's University Committee what you would like to study or organize together.
 ---
 <div class="shell proposal-page">
   <header class="collection-header">
     <p class="eyebrow">Get involved</p>
-    <h1>Propose a topic</h1>
+    <h1>Proposals</h1>
     <p class="section-copy">What would you like to learn, research, or discuss with the People's University Project? Send your idea to the People's University Committee. You do not need to have a finished plan.</p>
   </header>
 
-  <form class="proposal-form" id="proposal-form" data-endpoint="{% if site.proposal_endpoint != empty and site.proposal_turnstile_sitekey != empty %}{{ site.proposal_endpoint | escape }}{% endif %}">
+  <form class="proposal-form" id="proposal-form" data-form="proposal" data-endpoint="{% if site.proposal_endpoint != empty and site.proposal_turnstile_sitekey != empty %}{{ site.proposal_endpoint | escape }}{% endif %}">
     <p class="proposal-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
     <div class="proposal-field"><label for="proposal-name">Name <span aria-hidden="true">*</span></label><input id="proposal-name" name="Name" autocomplete="name" required></div>
     <div class="proposal-field"><label for="proposal-contact">Email or phone number <span aria-hidden="true">*</span></label><input id="proposal-contact" name="Email or phone number" autocomplete="email" required></div>

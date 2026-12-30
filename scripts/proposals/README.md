@@ -1,4 +1,11 @@
-# Public proposal submissions
+# Public form submissions
+
+Two forms use this service: Proposals (`/proposals/`) and the Cinema & Struggle
+join form (`/cinema-and-struggle/join/`). Each form's fields, required answers,
+recipients and Turnstile action are listed in
+`supabase/functions/_shared/proposal.mjs`. Join requests go only to
+`peoplesuniversity@sfpirg.ca`. The production copy runs as the Supabase edge
+function `gmail`; deploy it before publishing a page with a new form.
 
 The website is static. This separate Cloudflare Worker receives a proposal,
 verifies a Turnstile challenge, and sends one Gmail message addressed to
@@ -8,7 +15,7 @@ it does not expose that service's admin token or its private state to visitors.
 
 ## Deployment
 
-1. In Cloudflare, create a Turnstile widget for `peoples-university.github.io`.
+1. In Cloudflare, create a Turnstile widget for `the-peoples-university-project.github.io`.
    Keep its secret key private. Install Wrangler from the official npm package
    and authenticate to the Cloudflare account.
 2. In `scripts/proposals/`, set these Worker secrets with `npx wrangler secret put NAME`:
@@ -20,7 +27,7 @@ it does not expose that service's admin token or its private state to visitors.
    privately; never put it in Git, the website config, or the browser.
 3. Run `npx wrangler deploy` from `scripts/proposals/`. Note the deployed
    HTTPS URL and use its `/proposals` path. Set the production domain in
-   `SITE_ORIGIN` if the site moves from `peoples-university.github.io`.
+   `SITE_ORIGIN` if the site moves from `the-peoples-university-project.github.io`.
 4. In the website `_config.yml`, set `proposal_endpoint` to that HTTPS URL
    plus `/proposals`, and `proposal_turnstile_sitekey` to the public widget
    site key. Build and publish the Jekyll site. Until both values are set,

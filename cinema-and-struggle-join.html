@@ -1,0 +1,45 @@
+---
+layout: base
+title: Join Cinema & Struggle
+theme: cinema
+nav_section: cinema
+permalink: /cinema-and-struggle/join/
+summary: Fill out this form if you're interested in joining the Cinema & Struggle committee.
+---
+{% assign direct = false %}
+{% if site.proposal_endpoint != empty and site.proposal_turnstile_sitekey != empty %}{% assign direct = true %}{% endif %}
+<div class="shell cinema-page cinema-join">
+  <header>
+    <p class="cinema-kicker"><a href="{{ '/cinema-and-struggle/' | relative_url }}">← Cinema & Struggle</a></p>
+    <h1>Join Cinema & Struggle</h1>
+    <p class="cinema-deck">Fill out this form if you're interested in joining the Cinema & Struggle committee!</p>
+  </header>
+
+  <form class="proposal-form" id="proposal-form" data-form="cinema-join" data-endpoint="{% if direct %}{{ site.proposal_endpoint | escape }}{% endif %}">
+    <p class="proposal-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+    <div class="proposal-field"><label for="join-name">Name <span aria-hidden="true">*</span></label><input id="join-name" name="Name" autocomplete="name" maxlength="200" required></div>
+    <div class="proposal-field"><label for="join-email">Email <span aria-hidden="true">*</span></label><input id="join-email" name="Email" type="email" autocomplete="email" maxlength="254" required></div>
+    <div class="proposal-field"><label for="join-phone">Phone number</label><input id="join-phone" name="Phone number" type="tel" autocomplete="tel" maxlength="50"></div>
+    <div class="proposal-field"><label for="join-why">Why are you interested in joining?</label><textarea id="join-why" name="Why are you interested in joining?" rows="4" maxlength="3000"></textarea></div>
+    <p>Please read the <a href="{{ site.data.cinema.source_url }}" target="_blank" rel="noopener">Cinema & Struggle Membership Points ↗</a> before you answer the next two questions. They cover the goals of Cinema & Struggle and what committee members do.</p>
+    <fieldset class="proposal-field proposal-options"><legend>Have you read the Cinema & Struggle Membership Points? <span aria-hidden="true">*</span></legend>
+      <label><input type="radio" name="Have you read the Cinema & Struggle Membership Points?" value="Yes" required> Yes</label>
+      <label><input type="radio" name="Have you read the Cinema & Struggle Membership Points?" value="Not yet" required> Not yet</label>
+    </fieldset>
+    <div class="proposal-field"><label for="join-thoughts">Do you have any thoughts (criticisms, disagreements, opinions)?</label><textarea id="join-thoughts" name="Do you have any thoughts (criticisms, disagreements, opinions)?" rows="5" maxlength="3000"></textarea></div>
+    {% if direct %}
+    <div class="cf-turnstile proposal-field" data-sitekey="{{ site.proposal_turnstile_sitekey | escape }}" data-action="cinema-join"></div>
+    {% if site.proposal_demo %}
+    <p class="proposal-note">Local demonstration. This submission will send a real email to Vivek's test inbox.</p>
+    {% else %}
+    <p class="proposal-note">Your answers will be emailed to the People's University Project. We will use your contact details to respond.</p>
+    {% endif %}
+    {% else %}
+    <p class="proposal-note">This opens your email app with your answers addressed to peoplesuniversity@sfpirg.ca. Review the message and press Send there.</p>
+    {% endif %}
+    <p class="proposal-status" id="proposal-status" role="status" aria-live="polite"></p>
+    <button class="button button-primary" type="submit">{% if direct %}Submit{% else %}Prepare email{% endif %} <span aria-hidden="true">→</span></button>
+  </form>
+</div>
+{% if direct %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="{{ '/assets/js/proposals.js' | relative_url }}" defer></script>
